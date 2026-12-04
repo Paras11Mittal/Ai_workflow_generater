@@ -1,0 +1,98 @@
+/* --- BLOCK 1: Instrument panel design tokens (:root) --- */
+:root {
+  --bg: #0e1012;
+  --surface: #15181b;
+  --surface-2: #1c2024;
+  --line: #2a3036;
+  --text: #e8e6e1;
+  --text-dim: #8b9199;
+  --accent: #d9f24b;
+  --accent-ink: #0e1012;
+
+  --ok: #5fd38d;
+  --warn: #f2b84b;
+  --err: #f26b5b;
+
+  --font-ui: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --radius-panel: 4px;
+  --radius-tag: 2px;
+  --ease: 140ms ease-out;
+}
+
+
+/* --- BLOCK 2: Global reset, typography, and accessible focus states --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: rgba(217, 242, 75, 0.25);
+  color: var(--text);
+}
+
+
+/* --- BLOCK 3: Reduced motion & subtle schematic scrollbars --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
